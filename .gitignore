@@ -1,0 +1,35 @@
+# ── Python ──────────────────────────────────────────
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.env
+
+# ── Training outputs ─────────────────────────────────
+outputs/
+mismatch.json
+
+# ── Model files (assets 폴더 구조는 유지, 실제 모델만 제외) ──
+app/assets/**/*.pt
+app/assets/**/*.onnx
+app/assets/**/*.onnx.data
+app/assets/**/samples/
+
+# ── Node / Electron ──────────────────────────────────
+app/node_modules/
+app/dist/
+app/release/
+app/out/
+app/build/icon.ico
+
+# ── Bundled Python runtime (빌드 시 자동 생성) ─────────
+app/python/
+
+# ── OS / IDE ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp

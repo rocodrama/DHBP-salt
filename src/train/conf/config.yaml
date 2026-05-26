@@ -1,0 +1,67 @@
+defaults:
+  - _self_
+
+data:
+  root: C:/Users/Bry/ub/salt_2/dataset
+  train_dir: train
+  val_dir: val
+  image_dir: images
+  hair_dir: masks
+  image_exts: [".png", ".jpg", ".jpeg"]
+  strict: true
+
+model:
+  arch: unetplusplus
+  encoder: resnet50
+  encoder_weights: imagenet
+  num_classes: 2
+
+train:
+  seed: 1337
+  epochs: 50
+  batch_size: 16
+  num_workers: 8
+  lr: 7e-5
+  weight_decay: 1.0e-4
+  amp: true
+  log_every: 50
+  save_best: true
+  early_stop_patience: 10
+
+loss:
+  ce_weight: [1.5, 0.7]
+  dice_weight: 0.5
+  smooth: 1.0
+
+  loss_type: focal_tversky
+  alpha: 0.7
+  beta: 0.3
+  gamma: 1.33
+
+augment:
+  enabled: true
+  hflip_p: 0.5
+  jitter:
+    brightness: 0.1
+    contrast: 0.1
+    saturation: 0.05
+    hue: 0.02
+
+wandb:
+  enabled: true
+  project: haironly
+  name: null
+  entity: null
+  mode: online   # online | offline | disabled
+  tags: []
+  notes: null
+
+hydra:
+  job:
+    chdir: true
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: outputs/sweeps/${now:%Y-%m-%d}
+    subdir: ${hydra.job.num}
+

@@ -1,0 +1,53 @@
+data:
+  root: C:/Users/Bry/ub/salt_2/dataset
+  train_dir: train
+  val_dir: val
+  image_dir: images
+  hair_dir: masks
+  image_exts:
+  - .png
+  - .jpg
+  - .jpeg
+  strict: true
+model:
+  arch: unetplusplus
+  encoder: resnet50
+  encoder_weights: imagenet
+  num_classes: 2
+train:
+  seed: 1337
+  epochs: 50
+  batch_size: 16
+  num_workers: 8
+  lr: 5.059513372994431e-05
+  weight_decay: 0.0001
+  amp: true
+  log_every: 50
+  save_best: true
+  early_stop_patience: 10
+loss:
+  ce_weight:
+  - 1.4
+  - 0.8
+  dice_weight: 0.7
+  smooth: 1.0
+  loss_type: focal_tversky
+  alpha: 0.7
+  beta: 0.3
+  gamma: 1.33
+augment:
+  enabled: true
+  hflip_p: 0.5
+  jitter:
+    brightness: 0.1
+    contrast: 0.1
+    saturation: 0.05
+    hue: 0.02
+wandb:
+  enabled: true
+  project: haironly
+  name: null
+  entity: null
+  mode: online
+  tags: []
+  notes: null

@@ -1,0 +1,5 @@
+- loss.ce_weight=[1.4, 0.8]
+- loss.dice_weight=0.7
+- model.arch=unetplusplus
+- model.encoder=resnet50
+- train.lr=5.059513372994431e-05

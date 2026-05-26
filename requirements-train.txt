@@ -1,0 +1,12 @@
+# Training dependencies (DeepLabV3+ + Hydra + W&B)
+# Install (CPU): pip install -r requirements-train.txt
+# For CUDA builds of torch/torchvision, install from the official PyTorch index instead.
+
+numpy
+pillow
+hydra-core
+omegaconf
+wandb
+segmentation-models-pytorch
+torch
+torchvision

@@ -1,0 +1,6 @@
+# Runtime dependencies for app/scripts/run_model.py (bundled Python venv)
+# Install: python -m pip install -r requirements-runtime.txt
+
+numpy
+pillow
+onnxruntime

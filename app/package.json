@@ -1,0 +1,74 @@
+{
+  "name": "salt-electron-app",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev:renderer": "npx vite",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "setup:wincodesign": "powershell -ExecutionPolicy Bypass -File scripts/setup_wincodesign_cache.ps1",
+    "setup:py": "powershell -ExecutionPolicy Bypass -File scripts/build_python_runtime.ps1",
+    "setup:icon": "node scripts/gen_icon.js",
+    "build:renderer": "npx vite build",
+    "build": "npm run build:renderer",
+    "start": "electron .",
+    "dist": "npm run setup:wincodesign && npm run setup:icon && npm run setup:py && npm run build && npx electron-builder --win nsis"
+  },
+  "dependencies": {
+    "lucide-react": "^0.264.0",
+    "onnxruntime-node": "^1.23.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "^0.32.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "autoprefixer": "^10.4.0",
+    "concurrently": "^7.6.0",
+    "cross-env": "^7.0.3",
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^2.1.8",
+    "postcss": "^8.4.0",
+    "tailwindcss": "3.3.2",
+    "vite": "^7.3.1",
+    "wait-on": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.salt.offline",
+    "productName": "SALT",
+    "icon": "build/icon.ico",
+    "asar": true,
+    "files": [
+      "dist/**",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": "scripts",
+        "to": "scripts"
+      },
+      {
+        "from": "python",
+        "to": "python"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
